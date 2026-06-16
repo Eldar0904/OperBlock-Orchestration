@@ -96,8 +96,21 @@ async def chat(graph: dict, agent_id: str, label: str):
             print(f"[ERROR] {exc}")
 
 
+def check_config():
+    from config import get_settings
+    settings = get_settings()
+    key = settings.groq_api_key.strip()
+    if not key or key in ("gsk_...", "gsk_your_key_here") or len(key) < 20:
+        print("\nGROQ_API_KEY is missing or still a placeholder.")
+        print("1. Get a free key at https://console.groq.com/keys")
+        print("2. Add it to .env:  GROQ_API_KEY=gsk_your_key_here")
+        print("   Or export it:    export GROQ_API_KEY=gsk_your_key_here")
+        sys.exit(1)
+
+
 async def main():
     print_banner()
+    check_config()
     print("\nLoading agents...", end="", flush=True)
     graph = build_graph()
     print(" ready.\n")

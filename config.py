@@ -3,19 +3,19 @@ from functools import lru_cache
 
 
 class Settings(BaseSettings):
-    # Groq
-    groq_api_key: str
+    # Groq — required for all agent responses
+    groq_api_key: str = ""
 
-    # Telegram
-    telegram_bot_token: str
+    # Telegram — only needed when running the webhook server (main.py)
+    telegram_bot_token: str = ""
 
-    # Team Telegram chat IDs
-    telegram_chat_chief_assistant: str
-    telegram_chat_it_specialist: str
-    telegram_chat_ai_specialist: str
-    telegram_chat_sys_logistics: str
-    telegram_chat_reception: str
-    telegram_chat_hr: str
+    # Team Telegram chat IDs — placeholders are fine for CLI-only use
+    telegram_chat_chief_assistant: str = "0"
+    telegram_chat_it_specialist: str = "0"
+    telegram_chat_ai_specialist: str = "0"
+    telegram_chat_sys_logistics: str = "0"
+    telegram_chat_reception: str = "0"
+    telegram_chat_hr: str = "0"
 
     # Google
     google_credentials_file: str = "google_credentials.json"
