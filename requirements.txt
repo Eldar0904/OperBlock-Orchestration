@@ -1,0 +1,22 @@
+fastapi
+uvicorn[standard]
+langgraph
+langchain
+langchain-groq
+httpx
+python-dotenv
+pydantic
+pydantic-settings
+aiofiles
+python-multipart
+# Google Sheets + Calendar
+gspread
+google-auth
+google-api-python-client
+google-auth-httplib2
+# Email
+secure-smtplib
+# Jira
+jira
+# Scheduler
+apscheduler

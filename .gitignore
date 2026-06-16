@@ -1,0 +1,26 @@
+# Secrets — never commit these
+.env
+google_credentials.json
+
+# Data files
+tasks.json
+reminders.json
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.cursor
+
+# OS
+.DS_Store
+Thumbs.db
